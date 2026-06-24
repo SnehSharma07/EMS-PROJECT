@@ -1,5 +1,5 @@
 const express = require("express");
-
+const cors=require("cors");
 const app = express();
 
 const employeeRoutes = require("./routes/employeeRoutes");
@@ -7,7 +7,8 @@ const employeeRoutes = require("./routes/employeeRoutes");
 const loggerMiddleware = require("./middleware/loggerMiddleware");
 
 
-// Middleware
+// Middlewarenpm i cors
+app.use(cors());
 
 app.use(express.json());
 
@@ -28,6 +29,6 @@ app.get("/", (req, res) => {
 
 app.listen(5100, () => {
 
-  console.log("Server Running on Port 5000");
+  console.log("Server Running on Port 5100");
 
 });
